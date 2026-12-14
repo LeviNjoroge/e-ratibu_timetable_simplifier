@@ -119,7 +119,7 @@ export function Picker({ tt, plan, setPlan, onBack, onDone, onCalendar }: Props)
               ref={inputRef}
               value={q}
               onChange={(e) => { setQ(e.target.value); if (choosing.length) setChoosing([]) }}
-              placeholder="EAPE 411, or paste your units"
+              placeholder="Search a unit, or paste your list"
               autoComplete="off"
               autoCorrect="off"
               spellCheck={false}
@@ -142,7 +142,7 @@ export function Picker({ tt, plan, setPlan, onBack, onDone, onCalendar }: Props)
           <AnimatePresence initial={false}>
             {!bulk && !key && choosing.length > 0 && (
               <motion.div className="bulk" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease }}>
-                <span>{choosing.length === 1 ? choosing[0] : `${choosing.length} units`} {tt.kind === 'class' ? `${choosing.length === 1 ? 'meets' : 'meet'} at more than one time. Tick the classes you go to.` : `${choosing.length === 1 ? 'is' : 'are'} split by school or group. Pick your sitting below.`}</span>
+                <span>{choosing.length === 1 ? choosing[0] : `${choosing.length} units`} {tt.kind === 'class' ? `${choosing.length === 1 ? 'has' : 'have'} more than one class a week. Tick the ones you attend.` : `${choosing.length === 1 ? 'is' : 'are'} split by group. Pick yours below.`}</span>
                 <button className="btn btn--sm btn--quiet" onClick={() => { setChoosing([]); setOpen(null) }}>Done</button>
               </motion.div>
             )}
@@ -150,7 +150,7 @@ export function Picker({ tt, plan, setPlan, onBack, onDone, onCalendar }: Props)
               <motion.div className="bulk" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease }}>
                 <span>
                   Found <b>{bulkHits.length}</b> of {plural(pasted.length, 'unit')}
-                  {bulkMissing.length > 0 && <span className="tiny"> · not on this timetable: {bulkMissing.join(', ')}</span>}
+                  {bulkMissing.length > 0 && <span className="tiny"> · not here: {bulkMissing.join(', ')}</span>}
                 </span>
                 <button className="btn btn--sm" onClick={addAll} disabled={!bulkNew.length}>Add {bulkNew.length}</button>
               </motion.div>
@@ -163,12 +163,12 @@ export function Picker({ tt, plan, setPlan, onBack, onDone, onCalendar }: Props)
             {key ? (
               <>
                 <strong>No unit matches “{dq.trim().toUpperCase()}”</strong>
-                <span className="small">Check the code on your registration slip. Some units are listed under a shared code, like BCOM/BBAM.</span>
+                <span className="small">Check the code on your unit registration. Some units share a code, like BCOM/BBAM.</span>
               </>
             ) : (
               <>
-                <strong>Type a unit code to start</strong>
-                <span className="small">{plural(tt.units.length, 'unit')} on this timetable. Tap a department above to browse it.</span>
+                <strong>Search for a unit</strong>
+                <span className="small">{plural(tt.units.length, 'unit')} here. Or tap a department to browse.</span>
               </>
             )}
           </div>
@@ -218,7 +218,7 @@ export function Picker({ tt, plan, setPlan, onBack, onDone, onCalendar }: Props)
                           style={{ overflow: 'hidden' }}
                         >
                           <div className="sittings" role="group" aria-label={`Sittings for ${u.code}`}>
-                            <span className="tiny">{weekly ? 'Tick each class you go to. Groups and modes are listed.' : 'Pick the one for your group or school.'}</span>
+                            <span className="tiny">{weekly ? 'Tick the classes you attend.' : 'Pick your group.'}</span>
                             {u.sessions.map((s) => {
                               const k = sessionKey(s)
                               const sel = plan.picks[u.code]?.includes(k) ?? false
@@ -252,7 +252,7 @@ export function Picker({ tt, plan, setPlan, onBack, onDone, onCalendar }: Props)
                 )
               })}
             </ul>
-            {results.length > LIMIT && <p className="more">{results.length - LIMIT} more. Keep typing to narrow it down.</p>}
+            {results.length > LIMIT && <p className="more">{results.length - LIMIT} more. Keep typing.</p>}
           </>
         )}
       </div>
@@ -266,10 +266,10 @@ export function Picker({ tt, plan, setPlan, onBack, onDone, onCalendar }: Props)
           {list.length ? (
             <AgendaList tt={tt} list={list} compact multiSlot={multiSlot} />
           ) : (
-            <p className="small" style={{ margin: 0 }}>Units you tick show up here in date order.</p>
+            <p className="small" style={{ margin: 0 }}>Your units will show up here.</p>
           )}
           <div style={{ display: 'grid', gap: 8 }}>
-            <button className="btn btn--block" disabled={!list.length} onClick={onDone}>Open my timetable <ArrowRight /></button>
+            <button className="btn btn--block" disabled={!list.length} onClick={onDone}>See my timetable <ArrowRight /></button>
             <button className="btn btn--ghost btn--block" disabled={!list.length} onClick={onCalendar}>Add to calendar</button>
           </div>
         </div>
@@ -301,7 +301,7 @@ export function Picker({ tt, plan, setPlan, onBack, onDone, onCalendar }: Props)
             )}
           </AnimatePresence>
           <button className="btn btn--block" disabled={!list.length} onClick={onDone}>
-            {list.length ? <>See my timetable · {list.length}</> : 'Tick at least one unit'}
+            {list.length ? <>See my timetable · {list.length}</> : 'Tick a unit to continue'}
           </button>
         </div>
       </div>

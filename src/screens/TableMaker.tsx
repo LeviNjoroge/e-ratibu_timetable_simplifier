@@ -346,7 +346,7 @@ function Sheet({ tt, list, st }: { tt: Timetable; list: Session[]; st: TableStyl
 
       )}
 
-      <footer className="sd-foot">Made with e-Ratibu · check the official timetable before the day</footer>
+      <footer className="sd-foot">Made with e-Ratibu</footer>
 
     </div>
 
@@ -396,7 +396,7 @@ export function TableMaker({ tt, plan, setPlan, onBack, toast }: { tt: Timetable
 
     } catch {
 
-      toast('Couldn’t make the image. Try Print instead.')
+      toast('Couldn’t save the image. Try Print.')
 
     } finally {
 
@@ -420,7 +420,7 @@ export function TableMaker({ tt, plan, setPlan, onBack, toast }: { tt: Timetable
 
           <span className="eyebrow">{tt.institution}</span>
 
-          <h1>Make a table</h1>
+          <h1>Your table</h1>
 
         </div>
 
@@ -442,7 +442,7 @@ export function TableMaker({ tt, plan, setPlan, onBack, toast }: { tt: Timetable
 
           <div className="field">
 
-            <label htmlFor="tm-s">Line under it</label>
+            <label htmlFor="tm-s">Subtitle</label>
 
             <input id="tm-s" value={st.subheading} maxLength={90} onChange={(e) => set({ subheading: e.target.value })} />
 
@@ -480,7 +480,7 @@ export function TableMaker({ tt, plan, setPlan, onBack, toast }: { tt: Timetable
 
               {(['list', 'grid', 'time'] as const).map((l) => (
 
-                <label key={l}><input type="radio" name="layout" checked={st.layout === l} onChange={() => set({ layout: l })} /><span>{l === 'list' ? 'List by date' : l === 'grid' ? 'Grid by day' : 'Grid by time'}</span></label>
+                <label key={l}><input type="radio" name="layout" checked={st.layout === l} onChange={() => set({ layout: l })} /><span>{l === 'list' ? 'List' : l === 'grid' ? 'By day' : 'By time'}</span></label>
 
               ))}
 
@@ -522,11 +522,11 @@ export function TableMaker({ tt, plan, setPlan, onBack, toast }: { tt: Timetable
 
           <div className="maker-actions">
 
-            <button type="button" className="btn" onClick={saveImage} disabled={busy || !list.length}>{busy ? 'Making image…' : 'Save as image'}</button>
+            <button type="button" className="btn" onClick={saveImage} disabled={busy || !list.length}>{busy ? 'Saving…' : 'Save image'}</button>
 
-            <button type="button" className="btn btn--ghost" onClick={() => print()} disabled={!list.length}>Print or save PDF</button>
+            <button type="button" className="btn btn--ghost" onClick={() => print()} disabled={!list.length}>Print or PDF</button>
 
-            <button type="button" className="link" style={{ justifySelf: 'start' }} onClick={() => setPlan({ ...plan, table: undefined })}>Reset to default</button>
+            <button type="button" className="link" style={{ justifySelf: 'start' }} onClick={() => setPlan({ ...plan, table: undefined })}>Reset</button>
 
           </div>
 

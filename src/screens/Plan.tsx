@@ -37,9 +37,9 @@ export function Plan({ tt, online, plan, onBack, onEdit, onTable, onCalendar, to
       const r = await shareToLibrary(tt)
       markShared(tt.id)
       setShared(true)
-      toast(r.existed ? (r.kept === 'existing' ? 'A newer version is already shared, so that one stays.' : 'A classmate already shared this one. It’s in the library.') : r.replaced ? 'Shared. It replaced an older version in the library.' : 'Shared. Classmates can now find it by searching for your school.')
+      toast(r.existed ? (r.kept === 'existing' ? 'A newer version is already shared.' : 'A classmate beat you to it. It’s already shared.') : r.replaced ? 'Shared. It replaced the older version.' : 'Shared. Your classmates can find it now.')
     } catch (e) {
-      toast(e instanceof Error && e.message !== 'library' ? e.message : 'Couldn’t share it right now. Try again when you’re online.')
+      toast(e instanceof Error && e.message !== 'library' ? e.message : 'Couldn’t share right now. Try again when you’re online.')
     } finally {
       setSending(false)
     }
@@ -65,7 +65,7 @@ export function Plan({ tt, online, plan, onBack, onEdit, onTable, onCalendar, to
       if (navigator.share) await navigator.share({ text })
       else {
         await navigator.clipboard.writeText(text)
-        toast('Copied. Paste it anywhere.')
+        toast('Copied. Paste it in the group chat.')
       }
     } catch {
       /* closed the share sheet */
@@ -94,19 +94,19 @@ export function Plan({ tt, online, plan, onBack, onEdit, onTable, onCalendar, to
             </>
           ) : next ? (
             <>
-              <div className="big"><span className="unit">Happening now: <span className="mono">{next.session.unit}</span></span></div>
+              <div className="big"><span className="unit">On now: <span className="mono">{next.session.unit}</span></span></div>
             </>
           ) : !list.length ? (
-            <div className="big"><span className="unit">Nothing picked yet.</span></div>
+            <div className="big"><span className="unit">No units yet.</span></div>
           ) : (
-            <div className="big"><span className="unit">All done. Everything on this list is behind you.</span></div>
+            <div className="big"><span className="unit">All done. Enjoy the break.</span></div>
           )}
         </motion.div>
 
         {tt.status === 'draft' && (
           <div className="banner">
             <Alert />
-            <span>This is a draft timetable. Days, times and rooms can still move. When the final version is out, open it here and your units carry over.</span>
+            <span>This is a draft, so things may change. When the final one is out, add it and your units carry over.</span>
           </div>
         )}
 
@@ -114,7 +114,7 @@ export function Plan({ tt, online, plan, onBack, onEdit, onTable, onCalendar, to
           <button className="btn" onClick={onCalendar}><Calendar /> Add to calendar</button>
           <button className="icon-btn" style={{ width: 48, height: 48 }} onClick={share} aria-label="Share list"><Share /></button>
           <button className="icon-btn" style={{ width: 48, height: 48 }} onClick={onEdit} aria-label="Change units"><Pencil /></button>
-          <button className="btn btn--ghost" style={{ gridColumn: '1 / -1' }} onClick={onTable}><Table /> Make a table to print or share</button>
+          <button className="btn btn--ghost" style={{ gridColumn: '1 / -1' }} onClick={onTable}><Table /> Make a printable table</button>
         </div>
 
         <AgendaList tt={tt} list={list} multiSlot={multiSlot} />
@@ -122,20 +122,20 @@ export function Plan({ tt, online, plan, onBack, onEdit, onTable, onCalendar, to
         {!shared && (
           <section className="share-card" aria-labelledby="share-h">
             <div>
-              <h2 className="h2" id="share-h" style={{ fontSize: 19 }}>Save your class the trouble</h2>
+              <h2 className="h2" id="share-h" style={{ fontSize: 19 }}>Help your classmates</h2>
               <p className="small" style={{ margin: '4px 0 0' }}>
-                Share this timetable so classmates can find it by school name. Only the timetable is shared, not your units.
+                Share this timetable so they can skip the upload. Only the timetable is shared, never your units.
               </p>
             </div>
             <button className="btn btn--ghost btn--sm" onClick={toLibrary} disabled={!online || sending}>
-              {sending ? 'Sharing…' : online ? 'Share timetable' : 'Offline'}
+              {sending ? 'Sharing…' : online ? 'Share it' : 'Offline'}
             </button>
           </section>
         )}
 
         {tt.notices.length > 0 && (
           <section className="notices" aria-label="Printed on the timetable">
-            <span className="eyebrow">Printed on the timetable</span>
+            <span className="eyebrow">From the timetable</span>
             {tt.notices.map((n) => <p key={n}>{n}</p>)}
           </section>
         )}

@@ -69,10 +69,10 @@ export function AgendaList({ tt, list, compact = false, multiSlot }: { tt: Timet
                         </div>
                       )}
                       {multiSlot.has(s.unit) && (
-                        <span className="note"><Alert size={15} /> {s.unit} is listed in more than one slot in this {tt.status === 'draft' ? 'draft' : 'timetable'}. Check with your department which one is yours.</span>
+                        <span className="note"><Alert size={15} /> {s.unit} appears twice in this {tt.status === 'draft' ? 'draft' : 'timetable'}. Ask your department which one is yours.</span>
                       )}
                       {clash.has(key + s.unit) && (
-                        <span className="note"><Alert size={15} /> Overlaps with another unit you picked.</span>
+                        <span className="note"><Alert size={15} /> Clashes with another unit.</span>
                       )}
                     </>
                   )}

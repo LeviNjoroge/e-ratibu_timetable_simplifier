@@ -3,6 +3,7 @@
 import http from 'node:http'
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import crypto from 'node:crypto'
 import { canonical, isSimilar, newer } from '../shared/similar.mjs'
 
@@ -147,6 +148,6 @@ export const server = http.createServer(async (req, res) => {
   }
 })
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   server.listen(PORT, () => console.log(`library on :${PORT}, data in ${DATA}`))
 }

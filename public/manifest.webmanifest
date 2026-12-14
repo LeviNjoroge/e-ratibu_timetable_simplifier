@@ -1,7 +1,7 @@
 {
   "name": "e-Ratibu",
   "short_name": "e-Ratibu",
-  "description": "Your timetable, cut down to your units.",
+  "description": "Your timetable. Just your units.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f7f9fa",

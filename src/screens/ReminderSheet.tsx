@@ -52,7 +52,7 @@ export function ReminderSheet({ tt, plan, setPlan, onClose, toast }: Props) {
     const ics = buildIcs(tt, list.map((p) => p.session), r, weekly ? term : undefined)
     const slug = (tt.institution ?? 'timetable').toLowerCase().replace(/\W+/g, '-')
     downloadIcs(`${slug}-${tt.kind === 'exam' ? 'exams' : 'classes'}.ics`, ics)
-    toast(`Calendar file saved with ${plural(list.length, weekly ? 'weekly event' : 'event')}. Open it to add them.`)
+    toast(`Saved. Open the file to add ${plural(list.length, weekly ? 'weekly class' : 'event', weekly ? 'weekly classes' : 'events')}.`)
     onClose()
   }
 
@@ -86,7 +86,7 @@ export function ReminderSheet({ tt, plan, setPlan, onClose, toast }: Props) {
 
           {weekly && (
             <fieldset className="term">
-              <legend className="eyebrow">Classes repeat every week</legend>
+              <legend className="eyebrow">Repeat weekly</legend>
               <label>
                 <span className="small">From</span>
                 <input type="date" value={term.start} max={term.end} onChange={(e) => setTerm({ start: e.target.value })} />
@@ -136,13 +136,13 @@ export function ReminderSheet({ tt, plan, setPlan, onClose, toast }: Props) {
             </button>
           </div>
 
-          <button className="btn btn--block" onClick={download} disabled={!list.length || !termOk}>Save calendar file</button>
+          <button className="btn btn--block" onClick={download} disabled={!list.length || !termOk}>Add to my calendar</button>
           <p className="tiny" style={{ margin: '-8px 0 0' }}>
-            Opens in Google Calendar, Apple Calendar or Outlook. The reminders go in with each one, so they ring even when this page is closed.
+            Works with Google Calendar, Apple Calendar and Outlook. Reminders ring even when the app is closed.
           </p>
 
           <details>
-            <summary><Chevron /> Or add them one at a time to Google Calendar</summary>
+            <summary><Chevron /> Or add them one by one to Google Calendar</summary>
             <div className="gcal" style={{ marginTop: 8 }}>
               {list.map(({ session: s, key }) => (
                 <a key={key + s.unit} href={googleLink(s, tt, weekly ? term : undefined)} target="_blank" rel="noreferrer">
@@ -151,7 +151,7 @@ export function ReminderSheet({ tt, plan, setPlan, onClose, toast }: Props) {
                 </a>
               ))}
             </div>
-            <p className="tiny">Google Calendar adds its own default reminder to these instead of the ones above.</p>
+            <p className="tiny">Google uses its own reminder for these, not the ones above.</p>
           </details>
         </div>
       </motion.div>

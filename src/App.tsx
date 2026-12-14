@@ -107,11 +107,11 @@ export default function App() {
     if (d.kind === 'same') {
       t = d.existing
       p = await loadPlan(t.id)
-      toast('You already have this timetable. Opened your saved copy.')
+      toast('You already have this one. Opened it.')
     } else if (d.kind === 'older') {
       t = d.existing
       p = await loadPlan(t.id)
-      toast(`You already have a newer version of this timetable${t.status === 'final' ? ' (the final one)' : ''}. Opened that instead.`)
+      toast(`You have a newer version${t.status === 'final' ? ' (the final one)' : ''}. Opened that instead.`)
     } else {
       await saveTimetable(t)
       if (d.kind === 'replaces') {
@@ -123,7 +123,7 @@ export default function App() {
           await forget(old.id)
         }
         await savePlan(p)
-        toast(moved ? `Replaced your older copy and brought over ${plural(moved, 'unit')}.` : 'Replaced your older copy of this timetable.')
+        toast(moved ? `Updated. Your ${plural(moved, 'unit')} came along.` : 'Updated to the newer version.')
       }
     }
     setTt(t)
@@ -136,7 +136,7 @@ export default function App() {
       const cached = await loadTimetable(e.id)
       await openTimetable(cached ?? (await getFromLibrary(e.id)))
     } catch {
-      toast('Couldn’t download that timetable. Check your connection, or add the PDF yourself.')
+      toast('Couldn’t load that one. Check your data, or add the PDF yourself.')
     }
   }
 
@@ -162,14 +162,14 @@ export default function App() {
         switched = true
         t = await parsePdfFile(f, 'class', progress)
       } else if (kind === 'class' && dated) t = { ...t, kind: 'exam' }
-      if (!t.units.length) throw new Error('No unit codes found in this PDF.')
+      if (!t.units.length) throw new Error('No unit codes in this PDF.')
       const days = new Set(t.units.flatMap((u) => u.sessions.map((s) => s.date || `w${s.day}`))).size
       const weekly = t.units.some((u) => u.sessions.some((s) => !s.date))
-      toast(switched ? `No dates in it, so it’s read as a teaching timetable: ${plural(t.units.length, 'unit')}.` : weekly ? `Found ${plural(t.units.length, 'unit')}, taught across ${plural(days, 'weekday')}.` : `Found ${plural(t.units.length, 'unit')} across ${plural(days, 'day')}.`)
+      toast(switched ? `No dates in it, so we read it as a teaching timetable. ${plural(t.units.length, 'unit')} found.` : weekly ? `${plural(t.units.length, 'unit')} found. Now tick yours.` : `${plural(t.units.length, 'unit')} found. Now tick yours.`)
       await openTimetable(t)
       setReading(null)
     } catch (err) {
-      const message = err instanceof Error && /PDF|unit codes/.test(err.message) ? err.message : 'This PDF couldn’t be read.'
+      const message = err instanceof Error && /PDF|unit codes/.test(err.message) ? err.message : 'We couldn’t read this PDF.'
       setReading({ name: f.name, done: 0, total: 0, error: message })
     }
   }
@@ -202,8 +202,8 @@ export default function App() {
         </main>
         {route.name === 'home' && !reading && (
           <footer className="foot">
-            <span>e-Ratibu isn’t run by any school. Check the official timetable before the day.</span>
-            <span>Works offline once opened</span>
+            <span>Not run by any school. Always confirm with the official timetable.</span>
+            <span>Works offline</span>
           </footer>
         )}
       </div>

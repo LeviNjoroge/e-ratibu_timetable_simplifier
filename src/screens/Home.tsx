@@ -45,7 +45,7 @@ function LibrarySearch({ online, onPick }: { online: boolean; onPick: (e: Librar
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder={online ? 'School or campus, e.g. Kisii' : 'You’re offline'}
+          placeholder={online ? 'Search your school, e.g. Kisii' : 'You’re offline'}
           disabled={!online}
           style={{ textTransform: 'none', fontFamily: 'var(--f-text)' }}
           autoComplete="off"
@@ -59,11 +59,11 @@ function LibrarySearch({ online, onPick }: { online: boolean; onPick: (e: Librar
           </motion.p>
         ) : state === 'error' ? (
           <motion.p key="err" className="small" style={{ margin: 0 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            Can’t reach the shared timetables right now. You can still add the PDF yourself.
+            Can’t reach shared timetables right now. You can still add the PDF.
           </motion.p>
         ) : state && state.list.length === 0 ? (
           <motion.p key="none" className="small" style={{ margin: 0 }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            Nobody has shared a timetable for “{state.q}” yet. Add the PDF, and you can share it so the rest of your class finds it here.
+            Nothing for “{state.q}” yet. Add the PDF and be the first to share it.
           </motion.p>
         ) : state ? (
           <motion.div key={'r' + state.q} style={{ display: 'grid', gap: 8 }} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease }}>
@@ -96,10 +96,10 @@ export function Home({ online, onLibrary, onFile, onOpen }: Props) {
   return (
     <div className="home">
       <header className="hero">
-        <motion.h1 className="h1" {...enter(0)}>The whole timetable, cut down to your units.</motion.h1>
+        <motion.h1 className="h1" {...enter(0)}>Your timetable. Just your units.</motion.h1>
         <motion.p className="lead" {...enter(1)}>
-          Add the timetable PDF your school sent, tick the units you take, and get one short list with days, times and rooms. Send it to
-          your calendar with reminders. The PDF is read on your phone, so it works offline.
+          Drop in the PDF, tick your units, and get one clean list of days, times and rooms. With reminders, so you never
+          miss a class or a paper. Works offline.
         </motion.p>
       </header>
 
@@ -150,8 +150,8 @@ export function Home({ online, onLibrary, onFile, onOpen }: Props) {
             />
             <span className="drop-icon"><Upload /></span>
             <div>
-              <label htmlFor="pdf-input" style={{ fontWeight: 700 }}>Choose the PDF</label>
-              <p className="small" style={{ margin: '4px 0 0' }}>From WhatsApp, email or the portal. It stays on this device.</p>
+              <label htmlFor="pdf-input" style={{ fontWeight: 700 }}>Add the PDF</label>
+              <p className="small" style={{ margin: '4px 0 0' }}>From WhatsApp, email or the portal. It stays on your phone.</p>
             </div>
           </div>
         </section>
@@ -161,7 +161,7 @@ export function Home({ online, onLibrary, onFile, onOpen }: Props) {
             <h2 className="h2" id="shared">Shared by classmates</h2>
             <span className="top-meta"><i className={`dot-live${online ? '' : ' dot-off'}`} />{online ? 'Online' : 'Offline'}</span>
           </div>
-          <p className="small" style={{ margin: 0 }}>Someone in your class may already have added it. Search by school.</p>
+          <p className="small" style={{ margin: 0 }}>A classmate may have added it already.</p>
           <LibrarySearch online={online} onPick={onLibrary} />
         </section>
       </motion.div>
@@ -169,9 +169,9 @@ export function Home({ online, onLibrary, onFile, onOpen }: Props) {
       <section aria-labelledby="how">
         <h2 className="sr" id="how">How it works</h2>
         <ol className="how" style={{ padding: 0, margin: 0 }}>
-          <li><span className="n">01</span><div><strong>Add the timetable</strong><p>Open the PDF, or pick one a classmate already shared.</p></div></li>
-          <li><span className="n">02</span><div><strong>Tick your units</strong><p>Search by code, or paste your whole unit list at once.</p></div></li>
-          <li><span className="n">03</span><div><strong>Get reminded</strong><p>A day before and an hour before by default. Set your own if you like.</p></div></li>
+          <li><span className="n">01</span><div><strong>Add it</strong><p>Upload the PDF or grab one a classmate shared.</p></div></li>
+          <li><span className="n">02</span><div><strong>Tick your units</strong><p>Search a code, or paste your whole list.</p></div></li>
+          <li><span className="n">03</span><div><strong>Get reminded</strong><p>A day before and an hour before. Or whenever you like.</p></div></li>
         </ol>
       </section>
     </div>

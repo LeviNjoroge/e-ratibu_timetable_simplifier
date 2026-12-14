@@ -15,8 +15,8 @@ interface Props {
 }
 
 const KINDS: { kind: Timetable['kind']; title: string; body: string }[] = [
-  { kind: 'exam', title: 'Exam timetable', body: 'Papers on set dates, like “TUESDAY 05/01/2027”.' },
-  { kind: 'class', title: 'Teaching timetable (TTT)', body: 'Weekly classes under Monday to Friday, often across several hours.' },
+  { kind: 'exam', title: 'Exam timetable', body: 'Papers on set dates.' },
+  { kind: 'class', title: 'Class timetable (TTT)', body: 'Weekly classes, Monday to Friday.' },
 ]
 
 export function Reading({ name, done, total, error, file, onKind, onBack }: Props) {
@@ -29,7 +29,7 @@ export function Reading({ name, done, total, error, file, onKind, onBack }: Prop
         <span className="eyebrow">{name}</span>
         {file ? (
           <>
-            <h1 className="h2">Which timetable is this?</h1>
+            <h1 className="h2">What kind of timetable is this?</h1>
             <div className="kinds" role="group" aria-label="Kind of timetable">
               {order.map((k, i) => (
                 <motion.button
@@ -43,23 +43,23 @@ export function Reading({ name, done, total, error, file, onKind, onBack }: Prop
                 >
                   <b>{k.title}</b>
                   <span>{k.body}</span>
-                  {guess === k.kind && <span className="pill">Looks like this one</span>}
+                  {guess === k.kind && <span className="pill">Probably this one</span>}
                 </motion.button>
               ))}
             </div>
-            <div><button className="btn btn--quiet btn--sm" onClick={onBack}>Choose another file</button></div>
+            <div><button className="btn btn--quiet btn--sm" onClick={onBack}>Pick a different file</button></div>
           </>
         ) : error ? (
           <>
             <h1 className="h2">{error}</h1>
             <p className="small" style={{ margin: 0 }}>
-              e-Ratibu reads PDFs that have real text in them, like the ones exported from Word or Excel. A photo or scan of a printed timetable doesn't have that yet.
+              It needs a PDF with real text, like one saved from Word or Excel. Photos and scans won’t work yet.
             </p>
             <div><button className="btn btn--ghost" onClick={onBack}>Try another file</button></div>
           </>
         ) : (
           <>
-            <h1 className="h2">{total ? `Reading page ${done} of ${total}` : 'Opening the PDF'}</h1>
+            <h1 className="h2">{total ? `Reading page ${done} of ${total}…` : 'Opening…'}</h1>
             <div className="bar"><motion.i initial={{ scaleX: 0 }} animate={{ scaleX: pct }} transition={{ duration: 0.25, ease: easeEnter }} /></div>
             {total > 0 && (
               <div className="pages" aria-hidden>
