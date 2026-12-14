@@ -68,13 +68,14 @@ export function buildUnits(entries: RawEntry[]): UnitEntry[] {
   return units.sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }))
 }
 
-export function parsePages(pages: PageText[], meta: { name: string; hash: string }): Timetable {
+export function parsePages(pages: PageText[], meta: { name: string; hash: string; kind?: Timetable['kind'] }): Timetable {
   const st = newState()
   const warnings: string[] = []
   const entries: RawEntry[] = []
   const notices: string[] = []
   for (const p of pages) entries.push(...extractPage(p, st, warnings, notices))
   const d = describe(pages)
+  if (meta.kind) d.kind = meta.kind
   return {
     id: meta.hash,
     ...d,
@@ -91,7 +92,9 @@ export async function parseTimetablePdf(
   data: Uint8Array,
   name: string,
   onProgress?: (done: number, total: number) => void,
+  /** what the student said it is; exam timetables skip the slower cell-outline pass */
+  kind?: Timetable['kind'],
 ): Promise<Timetable> {
-  const [pages, h] = await Promise.all([readPdfText(pdfjs, data, onProgress), hash(data)])
-  return parsePages(pages, { name, hash: h })
+  const [pages, h] = await Promise.all([readPdfText(pdfjs, data, onProgress, { cells: kind !== 'exam' }), hash(data)])
+  return parsePages(pages, { name, hash: h, kind })
 }

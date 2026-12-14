@@ -13,7 +13,7 @@ export interface TableStyle {
   heading: string
   subheading: string
   accent: string
-  layout: 'list' | 'grid'
+  layout: 'list' | 'grid' | 'time'
   clock: '12' | '24'
   rooms: boolean
   venue: boolean

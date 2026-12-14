@@ -91,3 +91,19 @@ describe('weekly dates', () => {
     expect(guessTerm({ title: 'Timetable Jan - Apr 2025' }, new Date('2026-12-13T09:00:00'))).toEqual({ start: '2026-12-13', end: '2027-03-21' })
   })
 })
+
+describe('reading with the kind the student picked', () => {
+  it('reads an exam timetable the same without the cell-outline pass', async () => {
+    const data = new Uint8Array(fs.readFileSync(new URL('../fixtures/kisii-exams-aug26.pdf', import.meta.url)))
+    const full = await parseTimetablePdf(pdfjs as any, data, 'x.pdf')
+    const fast = await parseTimetablePdf(pdfjs as any, data, 'x.pdf', undefined, 'exam')
+    expect(fast.kind).toBe('exam')
+    expect(fast.units).toEqual(full.units)
+  }, 60_000)
+  it('a teaching timetable read as an exam has no dates, so the app can switch', async () => {
+    const data = new Uint8Array(fs.readFileSync(new URL('../fixtures/kisii-teaching-jan25.pdf', import.meta.url)))
+    const t = await parseTimetablePdf(pdfjs as any, data, 'x.pdf', undefined, 'exam')
+    expect(t.units.length).toBeGreaterThan(0)
+    expect(t.units.some((u) => u.sessions.some((s) => s.date))).toBe(false)
+  }, 60_000)
+})

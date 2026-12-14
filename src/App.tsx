@@ -5,6 +5,7 @@ import { sessionKey, type Plan as PlanT } from './lib/model'
 import { dedupe, forget, loadPlan, loadTimetable, savePlan, saveTimetable } from './lib/store'
 import { getFromLibrary, type LibraryEntry } from './lib/library'
 import { parsePdfFile } from './lib/pdf'
+import type { Timetable as TimetableT } from './parser/types'
 import { plural } from './lib/format'
 import { Home } from './screens/Home'
 import { Reading } from './screens/Reading'
@@ -16,7 +17,7 @@ import { Mark } from './ui/icons'
 import { screen } from './ui/motion'
 
 type Route = { name: 'home' } | { name: 'pick'; id: string } | { name: 'plan'; id: string } | { name: 'table'; id: string }
-type Reading = { name: string; done: number; total: number; error?: string }
+type Reading = { name: string; done: number; total: number; error?: string; file?: File }
 
 function readHash(): Route {
   const [, a, b] = location.hash.split('/')
@@ -139,16 +140,32 @@ export default function App() {
     }
   }
 
-  async function onFile(f: File) {
-    setReading({ name: f.name, done: 0, total: 0 })
+  /** ask first: exam or teaching timetable. Exam timetables can skip the slower teaching-timetable pass. */
+  function onFile(f: File) {
     scrollTo({ top: 0 })
+    if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') {
+      setReading({ name: f.name, done: 0, total: 0, error: 'That file isn’t a PDF.' })
+      return
+    }
+    setReading({ name: f.name, done: 0, total: 0, file: f })
+  }
+
+  async function readAs(f: File, kind: TimetableT['kind']) {
+    setReading({ name: f.name, done: 0, total: 0 })
     try {
-      if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') throw new Error('That file isn’t a PDF.')
-      const t = await parsePdfFile(f, (done, total) => setReading({ name: f.name, done, total }))
+      const progress = (done: number, total: number) => setReading({ name: f.name, done, total })
+      let switched = false
+      let t = await parsePdfFile(f, kind, progress)
+      const dated = t.units.some((u) => u.sessions.some((s) => s.date))
+      if (kind === 'exam' && t.units.length && !dated) {
+        // weekdays only, so it is a teaching timetable after all: read it again properly
+        switched = true
+        t = await parsePdfFile(f, 'class', progress)
+      } else if (kind === 'class' && dated) t = { ...t, kind: 'exam' }
       if (!t.units.length) throw new Error('No unit codes found in this PDF.')
       const days = new Set(t.units.flatMap((u) => u.sessions.map((s) => s.date || `w${s.day}`))).size
       const weekly = t.units.some((u) => u.sessions.some((s) => !s.date))
-      toast(weekly ? `Found ${plural(t.units.length, 'unit')}, taught across ${plural(days, 'weekday')}.` : `Found ${plural(t.units.length, 'unit')} across ${plural(days, 'day')}.`)
+      toast(switched ? `No dates in it, so it’s read as a teaching timetable: ${plural(t.units.length, 'unit')}.` : weekly ? `Found ${plural(t.units.length, 'unit')}, taught across ${plural(days, 'weekday')}.` : `Found ${plural(t.units.length, 'unit')} across ${plural(days, 'day')}.`)
       await openTimetable(t)
       setReading(null)
     } catch (err) {
@@ -158,7 +175,7 @@ export default function App() {
   }
 
   const view: { key: string; node: React.ReactNode } = reading
-    ? { key: 'reading', node: <Reading {...reading} onBack={() => setReading(null)} /> }
+    ? { key: 'reading', node: <Reading {...reading} onKind={(k) => reading.file && readAs(reading.file, k)} onBack={() => setReading(null)} /> }
     : route.name === 'home' || !tt || !plan || tt.id !== route.id
       ? { key: route.name === 'home' ? 'home' : 'loading', node: route.name === 'home' ? <Home online={online} onLibrary={onLibrary} onFile={onFile} onOpen={(id) => go({ name: 'plan', id })} /> : null }
       : route.name === 'pick'

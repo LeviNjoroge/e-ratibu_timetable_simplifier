@@ -46,13 +46,16 @@ export async function readPdfText(
   pdfjs: PdfJsLike,
   data: Uint8Array,
   onPage?: (done: number, total: number) => void,
+  opts: { cells?: boolean } = {},
 ): Promise<PageText[]> {
+  // cell outlines only matter for merged multi-hour cells (teaching timetables); skipping them is much faster
+  const ops = opts.cells === false ? undefined : pdfjs.OPS
   const doc = await pdfjs.getDocument({ data: data.slice(), verbosity: 0 }).promise
   const pages: PageText[] = []
   for (let i = 1; i <= doc.numPages; i++) {
     const page = await doc.getPage(i)
     const vp = page.getViewport({ scale: 1 })
-    const [tc, rects] = await Promise.all([page.getTextContent(), cellRects(page, pdfjs.OPS, vp.width)])
+    const [tc, rects] = await Promise.all([page.getTextContent(), cellRects(page, ops, vp.width)])
     const items: TextItem[] = []
     for (const it of tc.items as any[]) {
       const str = (it.str ?? '').replace(/\s+/g, ' ').trim()

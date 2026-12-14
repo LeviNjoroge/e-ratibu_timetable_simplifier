@@ -10,6 +10,11 @@ with days, times and rooms, plus calendar reminders. Or find a timetable a class
   For teaching timetables it uses the cell outlines drawn in the PDF to see how many hours a merged cell covers,
   joins codes that wrap onto a second line, and keeps group letters (`ENGL 222 K`, `MATH 111 A(EDUC-SCI)`).
   Weekly classes go to the calendar as repeating events between the term dates you set.
+  After picking a PDF the student says whether it is an exam or a teaching timetable (guessed from the file name).
+  Exam timetables skip the cell-outline pass, which makes reading them about four times faster. If an "exam"
+  timetable turns out to have no dates, it is read again as a teaching timetable.
+- **Table maker** layouts: list by date, grid by day (days across), and grid by time (days down, hours across,
+  each class as wide as it is long, like the printed timetable).
 - **App** (`src/screens`): add a PDF or search the shared library, pick units (search, tap a department, or paste a
   list), see them by day with clash warnings, and save an `.ics` file with reminders (1 day and 1 hour before by default, plus custom ones).
 - **Shared library** (`server/index.mjs`): a student can share a processed timetable (never the PDF, never their units)
