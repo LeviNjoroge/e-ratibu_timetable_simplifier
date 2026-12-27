@@ -1,0 +1,13 @@
+{
+  // Static deployment of the app. The shared library (server/index.mjs) needs its own host; see README "Deploying".
+  "name": "e-ratibu-timetable-simplifier",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    // The app routes with the URL hash, so there is only one real page. Unknown paths, including
+    // /api while no library is hosted, answer 404 instead of a copy of the homepage.
+    "not_found_handling": "404-page"
+  }
+}

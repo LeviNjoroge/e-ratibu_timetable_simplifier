@@ -3,16 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>e-Ratibu · your timetable, just your units</title>
-    <meta name="description" content="Drop in your timetable PDF, tick your units, get your days, times, rooms and reminders. Works offline." />
+    <title>e-Ratibu: turn your university timetable PDF into just your units</title>
+    <meta name="description" content="Free timetable app for students in Kenya. Add your exam or class timetable PDF, tick your units, and get your days, times, rooms and reminders. Works offline." />
+    <link rel="canonical" href="https://eratibu.lensor.tech/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="e-Ratibu" />
+    <meta property="og:title" content="e-Ratibu: your timetable, just your units" />
+    <meta property="og:description" content="Add the big timetable PDF, tick your units, and get one clean list of days, times and rooms." />
+    <meta property="og:url" content="https://eratibu.lensor.tech/" />
+    <meta property="og:image" content="https://eratibu.lensor.tech/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="e-Ratibu. Your timetable. Just your units." />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#f7f9fa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c1316" media="(prefers-color-scheme: dark)" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "e-Ratibu",
+        "url": "https://eratibu.lensor.tech/",
+        "description": "Turns a university timetable PDF into a list of just your units, with days, times, rooms and calendar reminders.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KES" },
+        "author": { "@type": "Person", "name": "Levi Njoroge Jr.", "url": "https://levinjr.lensor.tech/" }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>e-Ratibu reads your timetable on your own device, so it needs JavaScript switched on.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
